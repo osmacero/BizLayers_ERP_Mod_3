@@ -1,0 +1,445 @@
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #18334f;
+  background: #f3f7fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #082e4b, #087f8c);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 55px #001c3050;
+}
+
+.brand-icon {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  color: white;
+  background: #087f8c;
+}
+
+.login-card h1 {
+  margin-bottom: 6px;
+  color: #083b59;
+}
+
+.login-subtitle {
+  color: #66798b;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.login-card h2 {
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-card label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid #d5e0e8;
+  border-radius: 9px;
+  color: #73879b;
+}
+
+.input-wrapper:focus-within {
+  border-color: #087f8c;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  outline: 0;
+  font-size: 14px;
+  background: transparent;
+}
+
+.login-card button {
+  margin-top: 12px;
+  height: 46px;
+  border: 0;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: white;
+  background: #087f8c;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #066774;
+}
+
+.login-card button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.login-error {
+  color: #c0392b;
+  font-size: 13px;
+}
+
+.login-footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #8594a3;
+  font-size: 12px;
+}
+
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f3f7fa;
+}
+
+.dashboard-header {
+  background: #083b59;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: #087f8c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dashboard-content {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 35px 24px;
+}
+
+.dashboard-heading h1 {
+  margin-bottom: 6px;
+}
+
+.dashboard-heading p {
+  color: #66798b;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.kpi-card,
+.dashboard-panel {
+  background: white;
+  border: 1px solid #e2eaf0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 3px 12px #18334f08;
+}
+
+.kpi-card svg {
+  color: #087f8c;
+}
+
+.kpi-card p {
+  font-size: 14px;
+  color: #66798b;
+}
+
+.kpi-card h2 {
+  font-size: 30px;
+  margin-bottom: 0;
+}
+
+.dashboard-panel {
+  margin-bottom: 24px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.erp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  text-align: left;
+}
+
+.erp-table th,
+.erp-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e5edf2;
+}
+
+.erp-table th {
+  background: #f3f7fa;
+  color: #37556d;
+  font-size: 13px;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.aprobado {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.rechazado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    padding: 16px;
+  }
+
+  .dashboard-content {
+    padding: 20px 14px;
+  }
+}
+
+
+/* BizLayers ERP - Formulario de horas */
+
+.timesheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+  max-width: 650px;
+}
+
+.timesheet-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #18334f;
+}
+
+.timesheet-form select,
+.timesheet-form textarea,
+.form-input-icon {
+  width: 100%;
+  border: 1px solid #d5e0e8;
+  border-radius: 9px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.timesheet-form select {
+  height: 46px;
+  padding: 0 14px;
+}
+
+.timesheet-form textarea {
+  min-height: 110px;
+  padding: 14px;
+  resize: vertical;
+}
+
+.form-input-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: #087f8c;
+}
+
+.form-input-icon input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  outline: 0;
+  font-family: inherit;
+  background: transparent;
+}
+
+.timesheet-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #087f8c;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timesheet-form button:hover {
+  background: #066774;
+}
+
+.timesheet-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.form-success {
+  padding: 12px;
+  border-radius: 8px;
+  background: #dcfce7;
+  color: #166534;
+}
+
+
+/* Acciones y formularios del Project Manager */
+
+.manager-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.manager-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #087f8c;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.manager-action:hover {
+  background: #066774;
+}
+
+.manager-action.danger {
+  background: #b93838;
+}
+
+.manager-action.danger:hover {
+  background: #962d2d;
+}
+
+.manager-action:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.manager-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d5e0e8;
+  border-radius: 9px;
+  font: inherit;
+  background: white;
+}
+
+.manager-input:focus {
+  outline: 2px solid #087f8c;
+  outline-offset: 1px;
+}
+
+.erp-table td {
+  vertical-align: middle;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-page .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-page .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manager-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

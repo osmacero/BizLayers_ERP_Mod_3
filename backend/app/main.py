@@ -1,0 +1,44 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.config import get_settings
+from app.routers.auth import router as auth_router
+from app.routers.clients import router as clients_router
+from app.routers.projects import router as projects_router
+from app.routers.assignments import router as assignments_router
+from app.routers.timesheets import router as timesheets_router
+from app.routers.invoices import router as invoices_router
+from app.routers.dashboard import router as dashboard_router
+from app.routers.consultant import router as consultant_router
+
+settings = get_settings()
+
+app = FastAPI(
+    title=settings.app_name,
+    version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/health", tags=["Health"])
+def health_check():
+    return {"status": "ok"}
+
+
+app.include_router(auth_router)
+app.include_router(clients_router)
+app.include_router(projects_router)
+app.include_router(assignments_router)
+app.include_router(timesheets_router)
+app.include_router(invoices_router)
+app.include_router(dashboard_router)
+app.include_router(consultant_router)
